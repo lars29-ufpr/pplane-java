@@ -1,4 +1,6 @@
 package com.phaseplane;
+
+import com.phaseplane.util.UiScale;
 import com.phaseplane.ui.AboutDialog;
 
 import javafx.scene.control.ScrollPane;
@@ -75,6 +77,7 @@ private List<EquilibriumPoint> lastEquilibria = new ArrayList<>();
         }
     }
 
+    
     public static void main(String[] args) {
         launch(args);
     }
@@ -101,6 +104,31 @@ BorderPane mainLayout = new BorderPane();
 
         mainLayout.setLeft(scrollSidebar);
         mainLayout.setCenter(canvas);
+        
+        javafx.scene.control.Button btnFontDown = new javafx.scene.control.Button("A-");
+        javafx.scene.control.Button btnFontReset = new javafx.scene.control.Button("A");
+        javafx.scene.control.Button btnFontUp = new javafx.scene.control.Button("A+");
+        javafx.scene.control.Label lblFontPct = new javafx.scene.control.Label(UiScale.getPercent() + "%");
+        lblFontPct.setStyle("-fx-text-fill: #94a3b8; -fx-font-weight: bold;");
+
+        String zoomBtnStyle = "-fx-font-size: 0.85em; -fx-padding: 2px 7px; -fx-background-color: #21262d; -fx-text-fill: #e6edf3; -fx-border-color: #30363d; -fx-border-radius: 4; -fx-cursor: hand;";
+        btnFontDown.setStyle(zoomBtnStyle);
+        btnFontReset.setStyle(zoomBtnStyle);
+        btnFontUp.setStyle(zoomBtnStyle);
+
+        Runnable refreshPct = () -> lblFontPct.setText(UiScale.getPercent() + "%");
+        UiScale.addListener(refreshPct);
+
+        btnFontDown.setOnAction(e -> UiScale.decrease());
+        btnFontReset.setOnAction(e -> UiScale.reset());
+        btnFontUp.setOnAction(e -> UiScale.increase());
+
+        javafx.scene.layout.HBox zoomBox = new javafx.scene.layout.HBox(4, btnFontDown, btnFontReset, btnFontUp, lblFontPct);
+        zoomBox.setAlignment(javafx.geometry.Pos.CENTER_RIGHT);
+
+        javafx.scene.layout.Region zoomSpacer = new javafx.scene.layout.Region();
+        javafx.scene.layout.HBox.setHgrow(zoomSpacer, javafx.scene.layout.Priority.ALWAYS);
+        statusBar.getChildren().addAll(zoomSpacer, zoomBox);
         mainLayout.setBottom(statusBar);
         // Dispara o cálculo de trajetória ao clicar no Canvas
         canvas.setOnPointClicked((x0, y0) -> {
@@ -145,7 +173,10 @@ statusLabel.setText(I18n.format("status.orbit_plotted", x0, y0, trajectory.size(
       // Carrega o sistema inicial padrão (Oscilador de Van der Pol)
        applySystem();
 
-       Scene scene = new Scene(mainLayout, 1200, 850);
+       javafx.geometry.Rectangle2D visualBounds = javafx.stage.Screen.getPrimary().getVisualBounds();
+       double initW = Math.min(1360.0, Math.max(960.0, visualBounds.getWidth() * 0.85));
+       double initH = Math.min(940.0, Math.max(720.0, visualBounds.getHeight() * 0.94));
+       Scene scene = new Scene(mainLayout, initW, initH);
        scene.getStylesheets().add(createDarkThemeStyle());
         
        primaryStage.setScene(scene);
@@ -155,13 +186,22 @@ statusLabel.setText(I18n.format("status.orbit_plotted", x0, y0, trajectory.size(
       
 
     private VBox createSidebar() {
-        VBox sidebar = new VBox(8);
-        sidebar.setPadding(new Insets(12));
-        sidebar.setPrefWidth(380);
+        VBox sidebar = new VBox(3);
+
+
+
+        sidebar.setPadding(new Insets(4, 8, 4, 8));
+        Runnable syncSidebarWidth = () -> {
+            double w = 412.0 * UiScale.getScale();
+            sidebar.setMinWidth(w);
+            sidebar.setPrefWidth(w);
+        };
+        syncSidebarWidth.run();
+        UiScale.addListener(syncSidebarWidth);
         sidebar.setStyle("-fx-background-color: #161b22; -fx-border-color: #30363d; -fx-border-width: 0 1 0 0;");
 
         Label title = new Label(I18n.get("label.system_title"));
-        title.setStyle("-fx-font-weight: bold; -fx-text-fill: #58a6ff; -fx-font-size: 14px;");
+        title.setStyle("-fx-font-weight: bold; -fx-text-fill: #58a6ff; -fx-font-size: 16px;");
 
         // Presets rápidos
        
@@ -201,8 +241,10 @@ yMaxField.setPrefWidth(70);
         // Parâmetros de Tempo
         tMinField = new TextField("-10.0");
         tMaxField = new TextField("25.0");
-tMinField.setPrefWidth(70);
-        tMaxField.setPrefWidth(70);
+tMinField.setPrefWidth(88);
+        tMinField.setMinWidth(Region.USE_PREF_SIZE);
+        tMaxField.setPrefWidth(88);
+        tMaxField.setMinWidth(Region.USE_PREF_SIZE);
         GridPane timeGrid = new GridPane();
         timeGrid.setHgap(8);
         timeGrid.setVgap(6);
@@ -210,6 +252,7 @@ tMinField.setPrefWidth(70);
 
         // Botões de Ação
 Button btnGallery = new Button(I18n.get("btn.gallery"));
+        btnGallery.setMinWidth(Region.USE_PREF_SIZE);
         btnGallery.setMaxWidth(Double.MAX_VALUE);
         btnGallery.setStyle("-fx-background-color: #8957e5; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;");
 btnGallery.setOnAction(e -> {
@@ -220,6 +263,7 @@ btnGallery.setOnAction(e -> {
         });
 
 Button btnGuide = new Button(I18n.get("btn.tutorial"));
+        btnGuide.setMinWidth(Region.USE_PREF_SIZE);
         btnGuide.setMaxWidth(Double.MAX_VALUE);
         btnGuide.setStyle("-fx-background-color: #21262d; -fx-text-fill: #58a6ff; -fx-border-color: #30363d; -fx-font-weight: bold;");
         btnGuide.setOnAction(e -> GuideViewerDialog.show((Stage) btnGuide.getScene().getWindow()));
@@ -227,15 +271,18 @@ Button btnAbout = new Button(I18n.get("btn.about"));
         btnAbout.setMaxWidth(Double.MAX_VALUE);
         btnAbout.setStyle("-fx-background-color: #21262d; -fx-text-fill: #8b949e; -fx-border-color: #30363d; -fx-border-radius: 6; -fx-background-radius: 6; -fx-font-weight: bold; -fx-cursor: hand;");
         btnAbout.setOnAction(e -> AboutDialog.show((Stage) btnAbout.getScene().getWindow()));
+        VBox.setMargin(btnAbout, new Insets(2, 0, 8, 0));
 
         HBox rowSupport = new HBox(8);
         if (btnGallery != null) {
-            btnGallery.setMaxWidth(Double.MAX_VALUE);
+            btnGallery.setMinWidth(Region.USE_PREF_SIZE);
+        btnGallery.setMaxWidth(Double.MAX_VALUE);
             rowSupport.getChildren().add(btnGallery);
             HBox.setHgrow(btnGallery, Priority.ALWAYS);
         }
         if (btnGuide != null) {
-            btnGuide.setMaxWidth(Double.MAX_VALUE);
+            btnGuide.setMinWidth(Region.USE_PREF_SIZE);
+        btnGuide.setMaxWidth(Double.MAX_VALUE);
             rowSupport.getChildren().add(btnGuide);
             HBox.setHgrow(btnGuide, Priority.ALWAYS);
         }
@@ -247,8 +294,10 @@ Button btnAbout = new Button(I18n.get("btn.about"));
         btnUpdate.setStyle("-fx-background-color: #238636; -fx-text-fill: white; -fx-font-weight: bold;");
         btnUpdate.setOnAction(e -> applySystem());
 Button btnEquilibria = new Button(I18n.get("btn.equilibria"));
+        btnEquilibria.setEllipsisString("");
+        btnEquilibria.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
         btnEquilibria.setMaxWidth(Double.MAX_VALUE);
-        btnEquilibria.setStyle("-fx-background-color: #1f6feb; -fx-text-fill: white;");
+        btnEquilibria.setStyle("-fx-background-color: #1f6feb; -fx-text-fill: white; -fx-padding: 5 10;");
         btnEquilibria.setOnAction(e -> scanEquilibria());
 
 Button btnSeparatrices = new Button(I18n.get("btn.separatrices"));
@@ -291,12 +340,14 @@ statusLabel.setText(I18n.get("status.invalid_initial_coords"));
 
 CheckBox chkNullclines = new CheckBox(I18n.get("chk.nullclines"));
         chkNullclines.setSelected(true);
-        chkNullclines.setStyle("-fx-text-fill: #c9d1d9; -fx-font-size: 11px;");
+        chkNullclines.setStyle("-fx-text-fill: #c9d1d9; -fx-font-size: 13px;");
         chkNullclines.setOnAction(e -> canvas.setShowNullclines(chkNullclines.isSelected()));
 
 Button btnClear = new Button(I18n.get("btn.clear"));
+        btnClear.setEllipsisString("");
+        btnClear.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
         btnClear.setMaxWidth(Double.MAX_VALUE);
-        btnClear.setStyle("-fx-background-color: #21262d; -fx-text-fill: #c9d1d9; -fx-border-color: #30363d;");
+        btnClear.setStyle("-fx-background-color: #21262d; -fx-text-fill: #c9d1d9; -fx-border-color: #30363d; -fx-padding: 4 6;");
 btnClear.setOnAction(e -> {
             initialPoints.clear();
 autoScanEquilibria = false;
@@ -306,6 +357,8 @@ canvas.clearEquilibria();
         });
 // Junta Inspecionar e Limpar lado a lado
 btnInspectMode = new ToggleButton(I18n.get("btn.inspect"));
+        btnInspectMode.setEllipsisString("");
+        btnInspectMode.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
         btnInspectMode.setMaxWidth(Double.MAX_VALUE);
         btnInspectMode.setStyle("-fx-background-color: #21262d; -fx-text-fill: #58a6ff; -fx-border-color: #388bfd; -fx-border-radius: 6;");
         btnInspectMode.selectedProperty().addListener((obs, wasSelected, isSelected) -> {
@@ -317,9 +370,14 @@ statusLabel.setText(I18n.get("status.mode_inspect"));
 statusLabel.setText(I18n.get("status.mode_trajectory"));
             }
         });
-        HBox boxInspectClear = new HBox(8, btnInspectMode, btnClear);
+        btnInspectMode.setWrapText(true);
+        btnInspectMode.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
+        btnClear.setWrapText(true);
+        btnClear.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
+        HBox boxInspectClear = new HBox(4, btnInspectMode, btnClear);
         HBox.setHgrow(btnInspectMode, Priority.ALWAYS);
         HBox.setHgrow(btnClear, Priority.ALWAYS);
+        HBox.setHgrow(btnInspectMode, Priority.ALWAYS);
         btnInspectMode.setMaxWidth(Double.MAX_VALUE);
 Button btnTimeSeries = new Button(I18n.get("btn.time_series"));
         btnTimeSeries.setMaxWidth(Double.MAX_VALUE);
@@ -608,16 +666,28 @@ case "Pplane Clássico (Polking)" -> {
         });
     }
 
-    private String createDarkThemeStyle() {
+    public static String createDarkThemeStyle() {
+        double px = UiScale.getFontPx();
+        double headerPx = Math.round((px + 3.0) * 10.0) / 10.0;
         return "data:text/css," +
-                ".root { -fx-base: #0d1117; -fx-background-color: #0d1117; }" +
+                ".root { -fx-base: #0d1117; -fx-background-color: #0d1117; -fx-font-size: " + px + "px; }" +
                 ".label { -fx-text-fill: #c9d1d9; -fx-font-family: 'Segoe UI', sans-serif; }" +
                 ".text-field { -fx-background-color: #0d1117; -fx-text-fill: #c9d1d9; -fx-border-color: #30363d; -fx-border-radius: 4; -fx-font-family: 'Menlo', 'Consolas', monospace; }" +
                 ".text-field:focused { -fx-border-color: #58a6ff; }" +
                 ".combo-box { -fx-background-color: #21262d; -fx-border-color: #30363d; -fx-border-radius: 4; }" +
                 ".combo-box .list-cell { -fx-text-fill: #c9d1d9; }" +
-                ".separator *.line { -fx-border-color: #30363d; -fx-border-width: 0.5; }";
+                ".separator *.line { -fx-border-color: #30363d; -fx-border-width: 0.5; }" +
+                ".dialog-pane { -fx-background-color: #12161f; -fx-border-color: #30363d; -fx-border-width: 1px; }" +
+                ".dialog-pane > .header-panel { -fx-background-color: #161b22; -fx-border-color: #30363d; -fx-border-width: 0 0 1 0; }" +
+                ".dialog-pane > .header-panel .label { -fx-text-fill: #f0f6fc; -fx-font-weight: bold; -fx-font-size: " + headerPx + "px; }" +
+                ".dialog-pane > .content { -fx-background-color: #12161f; }" +
+                ".dialog-pane > .content .label { -fx-text-fill: #e6edf3; }" +
+                ".dialog-pane > .button-bar { -fx-background-color: #12161f; }" +
+                ".dialog-pane .button { -fx-background-color: #28a745; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand; }" +
+                ".dialog-pane .button:hover { -fx-background-color: #2eb85c; }" +
+                ".dialog-pane .button:default { -fx-background-color: #28a745; -fx-text-fill: #ffffff; }";
     }
+
 private void computeTrajectory(double x0, double y0) {
         if (system == null) return;
 initialPoints.add(new double[]{x0, y0});
@@ -671,7 +741,7 @@ private void computeSeparatrices() {
             applySystem();
         }
         if (system == null) {
-statusLabel.setText(I18n.get("status.define_system_first"));
+            statusLabel.setText(I18n.get("status.define_system_first"));
             return;
         }
 
@@ -680,14 +750,20 @@ statusLabel.setText(I18n.get("status.define_system_first"));
         }
 
         if (this.lastEquilibria == null || this.lastEquilibria.isEmpty()) {
-statusLabel.setText(I18n.get("status.no_equilibria_for_separatrices"));
+            statusLabel.setText(I18n.get("status.no_equilibria_for_separatrices"));
             return;
         }
 
         List<EquilibriumPoint> equilibria = this.lastEquilibria;
         double tSpan = Math.abs(parseDouble(tMaxField.getText(), 20.0));
         var bounds = getCurrentBounds();
-        double eps = 1e-3;
+
+        double diag = (bounds != null)
+                ? Math.hypot(bounds.xMax() - bounds.xMin(), bounds.yMax() - bounds.yMin())
+                : 10.0;
+        double eps = Math.clamp(diag * 2.5e-4, 1e-4, 2e-3);
+        double eqStopRadius = Math.max(eps * 2.0, diag * 0.003);
+
         int count = 0;
 
         for (var eq : equilibria) {
@@ -695,6 +771,7 @@ statusLabel.setText(I18n.get("status.no_equilibria_for_separatrices"));
 
             double xs = eq.x();
             double ys = eq.y();
+            double[][] J = eq.jacobian();
             double[] rVals = eq.realEigenvalues();
             double[][] rVecs = eq.realEigenvectors();
 
@@ -714,14 +791,22 @@ statusLabel.setText(I18n.get("status.no_equilibria_for_separatrices"));
                 double tTarget = isUnstable ? tSpan : -tSpan;
                 boolean backward = !isUnstable;
 
+                double[] w2 = computeQuadraticInvariantTerm(system, xs, ys, vx, vy, lambda, J);
+
                 for (double sign : new double[]{-1.0, 1.0}) {
-                    double x0 = xs + sign * eps * vx;
-                    double y0 = ys + sign * eps * vy;
-                    Trajectory traj = integrator.integrateOneDirection(system, x0, y0, tTarget, bounds, backward);
+                    double x0 = xs + sign * eps * vx + 0.5 * eps * eps * w2[0];
+                    double y0 = ys + sign * eps * vy + 0.5 * eps * eps * w2[1];
+
+                    Trajectory rawTraj = integrator.integrateOneDirection(
+                            system, x0, y0, tTarget, bounds, backward);
+                    Trajectory trimmed = trimSeparatrixAtEquilibria(
+                            rawTraj, xs, ys, equilibria, eps, eqStopRadius);
+
+
                     if (isUnstable) {
-                        canvas.addUnstableSeparatrix(traj); // Wu -> Laranja
+                        canvas.addUnstableSeparatrix(trimmed);
                     } else {
-                        canvas.addStableSeparatrix(traj);   // Ws -> Verde
+                        canvas.addStableSeparatrix(trimmed);
                     }
                     count++;
                 }
@@ -729,12 +814,148 @@ statusLabel.setText(I18n.get("status.no_equilibria_for_separatrices"));
         }
 
         if (count > 0) {
-statusLabel.setText(I18n.format("status.separatrices_computed", count));
+            statusLabel.setText(I18n.format("status.separatrices_computed", count));
         } else {
-statusLabel.setText(I18n.get("status.no_saddles_in_window"));
+            statusLabel.setText(I18n.get("status.no_saddles_in_window"));
         }
     }
-private void openParameterStudio() {
+
+    private static double[] computeQuadraticInvariantTerm(DynamicalSystem2D sys,
+                                                         double xs, double ys,
+                                                         double vx, double vy,
+                                                         double lambda, double[][] J) {
+        if (J == null || J.length < 2 || J[0].length < 2) {
+            return new double[]{0.0, 0.0};
+        }
+
+        final double delta = 1e-4;
+        double[] f0 = new double[2];
+        double[] fPlus = new double[2];
+        double[] fMinus = new double[2];
+
+        sys.evaluate(xs, ys, f0);
+        sys.evaluate(xs + delta * vx, ys + delta * vy, fPlus);
+        sys.evaluate(xs - delta * vx, ys - delta * vy, fMinus);
+
+        double rhs0 = -(fPlus[0] - 2.0 * f0[0] + fMinus[0]) / (delta * delta);
+        double rhs1 = -(fPlus[1] - 2.0 * f0[1] + fMinus[1]) / (delta * delta);
+
+        double a00 = J[0][0] - 2.0 * lambda;
+        double a01 = J[0][1];
+        double a10 = J[1][0];
+        double a11 = J[1][1] - 2.0 * lambda;
+
+        double det = a00 * a11 - a01 * a10;
+        if (Math.abs(det) < 1e-8) {
+            return new double[]{0.0, 0.0};
+        }
+
+        double w0 = (rhs0 * a11 - a01 * rhs1) / det;
+        double w1 = (a00 * rhs1 - rhs0 * a10) / det;
+
+        double wNorm = Math.hypot(w0, w1);
+        if (!Double.isFinite(wNorm) || wNorm > 50.0) {
+            return new double[]{0.0, 0.0};
+        }
+        return new double[]{w0, w1};
+    }
+
+    private static double[] toDoubleArray(List<Double> list) {
+        double[] arr = new double[list.size()];
+        for (int i = 0; i < list.size(); i++) {
+            arr[i] = list.get(i);
+        }
+        return arr;
+    }
+
+    private static Trajectory trimSeparatrixAtEquilibria(Trajectory traj,
+                                                           double xs, double ys,
+                                                           List<EquilibriumPoint> equilibria,
+                                                           double eps,
+                                                           double stopRadius) {
+        if (traj == null || traj.x() == null || traj.x().length < 3) return traj;
+
+        double[] tx = traj.x();
+        double[] ty = traj.y();
+        double[] tt = traj.t();
+        int n = tx.length;
+
+        List<Double> tOut = new ArrayList<>(n);
+        List<Double> xOut = new ArrayList<>(n);
+        List<Double> yOut = new ArrayList<>(n);
+
+        double arcLength = 0.0;
+        double minLoopArc = Math.max(eps * 40.0, stopRadius * 6.0);
+        double totalTurnAngle = 0.0;
+        double prevHeading = Double.NaN;
+        final double maxWindingAngle = 1.85 * Math.PI; // Evita múltiplas voltas espirais redundantes
+
+        for (int i = 0; i < n; i++) {
+            double px = tx[i];
+            double py = ty[i];
+            double pt = (tt != null && i < tt.length) ? tt[i] : 0.0;
+
+            if (i > 0) {
+                double dx = px - xOut.get(i - 1);
+                double dy = py - yOut.get(i - 1);
+                double seg = Math.hypot(dx, dy);
+                arcLength += seg;
+
+                if (seg > 1e-12) {
+                    double heading = Math.atan2(dy, dx);
+                    if (!Double.isNaN(prevHeading)) {
+                        double dTheta = heading - prevHeading;
+                        while (dTheta > Math.PI) dTheta -= 2.0 * Math.PI;
+                        while (dTheta < -Math.PI) dTheta += 2.0 * Math.PI;
+                        totalTurnAngle += Math.abs(dTheta);
+                    }
+                    prevHeading = heading;
+                }
+            }
+
+            tOut.add(pt);
+            xOut.add(px);
+            yOut.add(py);
+
+            // 1. Retorno à sela de origem (fechamento homoclínico, ex.: gota de Artés-Colucci)
+            if (arcLength > minLoopArc && Math.hypot(px - xs, py - ys) <= stopRadius) {
+                xOut.set(xOut.size() - 1, xs);
+                yOut.set(yOut.size() - 1, ys);
+                break;
+            }
+
+            // 2. Chegada em outro ponto de equilíbrio (nó, foco ou outra sela) com snap limpo
+            if (arcLength > minLoopArc * 0.5) {
+                boolean hitOtherEq = false;
+                for (var eq : equilibria) {
+                    if (Math.hypot(eq.x() - xs, eq.y() - ys) <= stopRadius * 1.5) {
+                        continue;
+                    }
+                    if (Math.hypot(px - eq.x(), py - eq.y()) <= stopRadius) {
+                        xOut.set(xOut.size() - 1, eq.x());
+                        yOut.set(yOut.size() - 1, eq.y());
+                        hitOtherEq = true;
+                        break;
+                    }
+                }
+                if (hitOtherEq) {
+                    break;
+                }
+            }
+
+            // 3. Limite de enrolamento angular: impede espirais fracas/ciclos de sobreporem dezenas de voltas
+            if (totalTurnAngle > maxWindingAngle) {
+                break;
+            }
+        }
+
+        if (xOut.size() == n) {
+            return traj;
+        }
+        return new Trajectory(toDoubleArray(tOut), toDoubleArray(xOut), toDoubleArray(yOut), traj.reason());
+    }
+
+    private void openParameterStudio() {
         Map<String, Double> params = parseParameters(paramsField.getText());
         if (parameterStudioStage == null) {
             parameterStudioStage = new ParameterStudioStage(params, updatedMap -> {

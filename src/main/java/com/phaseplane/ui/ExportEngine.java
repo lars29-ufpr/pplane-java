@@ -47,6 +47,17 @@ public class ExportEngine {
         dialog.setHeaderText(I18n.get("export.theme_dialog_header"));
         dialog.setContentText(I18n.get("export.theme_dialog_content"));
         dialog.initOwner(window);
+        dialog.setResizable(true);
+        dialog.getDialogPane().setMinWidth(460);
+        dialog.getDialogPane().setPrefWidth(480);
+        dialog.getDialogPane().getStylesheets().add(com.phaseplane.MainApp.createDarkThemeStyle());
+        dialog.setOnShown(ev -> {
+            if (dialog.getDialogPane().getScene() != null && dialog.getDialogPane().getScene().getWindow() instanceof javafx.stage.Stage st && st.getIcons().isEmpty()) {
+                try (var is = ExportEngine.class.getResourceAsStream("/icons/pplaneX_icon.png")) {
+                    if (is != null) st.getIcons().add(new javafx.scene.image.Image(is));
+                } catch (Exception ignored) {}
+            }
+        });
 javafx.scene.control.Button okBtn = (javafx.scene.control.Button) dialog.getDialogPane().lookupButton(javafx.scene.control.ButtonType.OK);
     if (okBtn != null) okBtn.setText(I18n.get("dialog.btn_ok"));
     

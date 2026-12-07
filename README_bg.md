@@ -1,4 +1,4 @@
-> **Language / Език:** [English](README.md) | [Português](README_pt_BR.md) | [Español](README_es.md) | [Français](README_fr.md) | [Русский](README_ru.md) | **Български** | [Українська](README_uk.md) | [Deutsch](README_de.md) | [Italiano](README_it.md)
+> **Language / Idioma:** [English](README.md) | [Português](README_pt_BR.md) | [Español](README_es.md) | [Français](README_fr.md) | [Русский](README_ru.md) | **Български** | [Українська](README_uk.md) | [Deutsch](README_de.md) | [Italiano](README_it.md) | [日本語](README_ja.md) | [简体中文](README_zh.md)
 
 ---
 

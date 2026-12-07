@@ -18,7 +18,14 @@ public final class Launcher {
         // 1. Permite sobrescrever via argumento CLI (--lang=es, --lang=fr, -pt, -en)
         for (String arg : args) {
             if (arg.toLowerCase().startsWith("--lang=")) {
-                chosenLocale = new Locale(arg.substring(7));
+                String tag = arg.substring(7).replace('_', '-');
+                chosenLocale = Locale.forLanguageTag(tag);
+                break;
+            } else if (arg.equalsIgnoreCase("-zh")) {
+                chosenLocale = Locale.SIMPLIFIED_CHINESE;
+                break;
+            } else if (arg.equalsIgnoreCase("-ja")) {
+                chosenLocale = Locale.JAPANESE;
                 break;
             } else if (arg.equalsIgnoreCase("-pt")) {
                 chosenLocale = new Locale("pt", "BR");

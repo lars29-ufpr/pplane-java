@@ -1,44 +1,44 @@
-> **Language / Idioma:** [English](README.md) | **Português (BR)** | [Español](README_es.md) | [Français](README_fr.md) | [Русский](README_ru.md) | [Български](README_bg.md) | [Українська](README_uk.md) | [Deutsch](README_de.md) | [Italiano](README_it.md)
+> **Language / Idioma:** [English](README.md) | **Português** | [Español](README_es.md) | [Français](README_fr.md) | [Русский](README_ru.md) | [Български](README_bg.md) | [Українська](README_uk.md) | [Deutsch](README_de.md) | [Italiano](README_it.md) | [日本語](README_ja.md) | [简体中文](README_zh.md)
 
 ---
 
 # pplaneX — Análise Qualitativa e Numérica de Sistemas Autônomos 2D
 
-**pplaneX** é um aplicativo de desktop interativo moderno e de alto desempenho construído com Java 21 e JavaFX para a análise qualitativa e numérica de sistemas autônomos bidimensionais de Equações Diferenciais Ordinárias (EDOs) e retratos de fase plana:
+**pplaneX** é um aplicativo desktop interativo e de alto desempenho desenvolvido em Java 21 e JavaFX para a análise qualitativa e numérica de sistemas bidimensionais autônomos de Equações Diferenciais Ordinárias (EDOs) e retratos de fase no plano:
 
 $$x' = \frac{dx}{dt} = f(x, y)$$
 $$y' = \frac{dy}{dt} = g(x, y)$$
 
-Inspirado na ferramenta educacional clássica `pplane` criada originalmente por John C. Polking (Rice University) para MATLAB, o **pplaneX** foi reescrito do zero para oferecer interação fluida, renderização responsiva em tempo real, exploração contínua com panorâmica/zoom e suporte universal multiplataforma (Linux, Windows e macOS).
+Inspirado na ferramenta educacional clássica `pplane` criada originalmente por John C. Polking (Rice University) para o MATLAB, o **pplaneX** foi reengenharia do zero para oferecer interação fluida, renderização responsiva em tempo real, exploração contínua com pan/zoom e suporte multiplataforma (Linux, Windows e macOS).
 
 ---
 
-## 🎉 O que há de novo na Versão 1.2.0
-- **Internacionalização Completa (i18n):** A arquitetura do aplicativo foi totalmente reformulada para suportar múltiplos idiomas de forma dinâmica.
-- **Traduções Nativas:** A interface, os menus, os diálogos e o abrangente Guia de Modelos Educacionais agora estão disponíveis em **9 idiomas** (Inglês, Português, Espanhol, Francês, Russo, Búlgaro, Ucraniano, Alemão e Italiano).
-- **Localização Dinâmica:** O sistema detecta automaticamente o idioma do sistema operacional com fallback para o inglês, garantindo uma experiência perfeita globalmente.
-- **Documentação Robusta:** Manuais `README` e `INSTALL` totalmente atualizados em todos os idiomas suportados, incluindo etapas simplificadas de instalação no macOS (instalador `.dmg` do Adoptium e instruções de contorno do Gatekeeper).
+## Novidades da Versão 1.4
+
+- **Internacionalização Completa (11 Idiomas):** Interface, menus, diálogos, guia de modelos e documentação disponíveis em 11 idiomas, incluindo japonês e mandarim simplificado.
+- **Pacotes por Arquitetura no macOS:** Compilações dedicadas para Intel (`pplaneX-mac-intel.jar`) e Apple Silicon (`pplaneX-mac-arm64.jar`), além dos pacotes para Linux e Windows.
+- **Notas de Wayland / KWin e Refinamentos:** Orientações específicas para sessões Wayland / KWin e ajustes nos diálogos de análise e retrato de fase.
 
 ---
 
-## 📥 Instalação e Início Rápido
+## Instalação e Início Rápido
 
-O **pplaneX** é distribuído como um arquivo JAR executável autônomo e requer o **Java 21 (LTS) ou superior**.
+O **pplaneX** é distribuído como um JAR executável autocontido e exige **Java 21 (LTS) ou superior**.
 
-Se você não tem o Java instalado ou precisa de orientações passo a passo para o seu sistema operacional (Windows, macOS ou Linux), consulte nossos guias de instalação localizados:
+Se você ainda não tem o Java instalado ou precisa do passo a passo para o seu sistema operacional (Windows, macOS ou Linux), consulte o guia de instalação:
 
-- 📖 **[Guia de Instalação (Português)](INSTALL_pt_BR.md)**
+- **[Guia de Instalação (Português)](INSTALL_pt_BR.md)**
 
 ### Executando o Aplicativo
 
-Assim que o Java 21+ estiver instalado, execute no seu terminal:
+Com o Java 21+ instalado, execute no terminal:
 
-```bash
-java -jar pplaneX.jar
-```
+    java -jar pplaneX.jar
 
----
+## Notas sobre Desktop Linux e Wayland / KWin
+
+Em sessões Linux com **Wayland** (como KDE Plasma com **KWin**), o comportamento de subdiálogos, posicionamento de janelas ou foco pode diferir levemente do X11 por regras do compositor. Se notar alguma peculiaridade de janela ou foco no Wayland/KWin, teste em sessão X11 ou inicie com `-Dglass.platform=gtk` ou `GDK_BACKEND=x11` para isolar o comportamento do compositor.
 
 ## Créditos e Licença
 
-Este projeto é uma expansão didática baseada nos softwares originais dfield e pplane (copyright John C. Polking, Rice University) e suas respectivas versões em Java (Joel Castellanos). Distribuído para uso em instituições educacionais, sem fins lucrativos, respeitando o trabalho dos autores originais.
+Este projeto é uma expansão educacional baseada nos softwares originais dfield e pplane (copyright John C. Polking, Rice University) e em suas respectivas versões em Java (Joel Castellanos). Distribuído para uso em instituições de ensino, sem fins lucrativos, respeitando o trabalho dos autores originais.

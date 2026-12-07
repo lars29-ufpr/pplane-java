@@ -1,5 +1,7 @@
 package com.phaseplane.ui;
 
+import com.phaseplane.util.UiScale;
+
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -42,10 +44,10 @@ try {
         root.setStyle("-fx-background-color: #0d1117;");
 
         Label headerTitle = new Label(I18n.get("studio.header_title"));
-        headerTitle.setStyle("-fx-font-weight: bold; -fx-text-fill: #58a6ff; -fx-font-size: 14px;");
+        headerTitle.setStyle("-fx-font-weight: bold; -fx-text-fill: #58a6ff; -fx-font-size: " + UiScale.getFontPx() + "px;");
 
         Label desc = new Label(I18n.get("studio.header_desc"));
-        desc.setStyle("-fx-text-fill: #8b949e; -fx-font-size: 11px;");
+        desc.setStyle("-fx-text-fill: #8b949e; -fx-font-size: " + UiScale.getFontPx() + "px;");
 
         liveUpdateCheck = new CheckBox(I18n.get("studio.live_update"));
         liveUpdateCheck.setSelected(true);
@@ -108,7 +110,7 @@ try {
             styleNumericField(maxField);
 
             Label nameLbl = new Label(name + " =");
-            nameLbl.setStyle("-fx-text-fill: #58a6ff; -fx-font-weight: bold; -fx-font-size: 13px;");
+            nameLbl.setStyle("-fx-text-fill: #58a6ff; -fx-font-weight: bold; -fx-font-size: " + UiScale.getFontPx() + "px;");
 
             TextField valField = new TextField(String.format(Locale.US, "%.3f", val));
             valField.setPrefWidth(70);
@@ -166,7 +168,7 @@ try {
             HBox controlsBox = new HBox(8, new Label("min:"), minField, slider, maxField, new Label(":max"));
             controlsBox.setAlignment(Pos.CENTER_LEFT);
             for (var node : controlsBox.getChildren()) {
-                if (node instanceof Label l) l.setStyle("-fx-text-fill: #8b949e; -fx-font-size: 10px;");
+                if (node instanceof Label l) l.setStyle("-fx-text-fill: #8b949e; -fx-font-size: " + UiScale.getFontPx() + "px;");
             }
 
             card.getChildren().addAll(headerBox, controlsBox);
@@ -186,7 +188,7 @@ try {
     }
 
     private void styleNumericField(TextField tf) {
-        tf.setStyle("-fx-background-color: #0d1117; -fx-text-fill: #e6edf3; -fx-border-color: #30363d; -fx-border-radius: 3; -fx-font-size: 11px;");
+        tf.setStyle("-fx-background-color: #0d1117; -fx-text-fill: #e6edf3; -fx-border-color: #30363d; -fx-border-radius: 3; -fx-font-size: " + UiScale.getFontPx() + "px;");
     }
 
     private void notifyChange() {

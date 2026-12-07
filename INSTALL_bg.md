@@ -1,4 +1,4 @@
-> **Language / Език:** [English](INSTALL.md) | [Português](INSTALL_pt_BR.md) | [Español](INSTALL_es.md) | [Français](INSTALL_fr.md) | [Русский](INSTALL_ru.md) | **Български** | [Українська](INSTALL_uk.md) | [Deutsch](INSTALL_de.md) | [Italiano](INSTALL_it.md)
+> **Language / Idioma:** [English](INSTALL.md) | [Português](INSTALL_pt_BR.md) | [Español](INSTALL_es.md) | [Français](INSTALL_fr.md) | [Русский](INSTALL_ru.md) | **Български** | [Українська](INSTALL_uk.md) | [Deutsch](INSTALL_de.md) | [Italiano](INSTALL_it.md) | [日本語](INSTALL_ja.md) | [简体中文](INSTALL_zh.md)
 
 # Ръководство за инсталиране: pplaneX и dfieldX
 
@@ -63,6 +63,8 @@ macOS включва функция за сигурност, която блок
 ```bash
 java -jar /Applications/pplaneX.jar
 ```
+
+> macOS builds are split by architecture: `pplaneX-mac-arm64.jar` / `dfieldX-mac-arm64.jar` (`arm64` / Apple Silicon M1–M4) and `pplaneX-mac-intel.jar` / `dfieldX-mac-intel.jar` (`x86_64`). Launch via Terminal with `java -jar pplaneX-mac-arm64.jar` or `java -jar pplaneX-mac-intel.jar`.
 
 ---
 

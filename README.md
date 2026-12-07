@@ -1,4 +1,4 @@
-> **Language / Languages:** **English** | [Português](README_pt_BR.md) | [Español](README_es.md) | [Français](README_fr.md) | [Русский](README_ru.md) | [Български](README_bg.md) | [Українська](README_uk.md) | [Deutsch](README_de.md) | [Italiano](README_it.md)
+> **Language / Idioma:** **English** | [Português](README_pt_BR.md) | [Español](README_es.md) | [Français](README_fr.md) | [Русский](README_ru.md) | [Български](README_bg.md) | [Українська](README_uk.md) | [Deutsch](README_de.md) | [Italiano](README_it.md) | [日本語](README_ja.md) | [简体中文](README_zh.md)
 
 ---
 
@@ -13,31 +13,31 @@ Inspired by the classic educational tool `pplane` originally created by John C. 
 
 ---
 
-## 🎉 What's New in Version 1.2.0
-- **Full Internationalization (i18n):** The application architecture has been completely overhauled to support multiple languages dynamically.
-- **Native Translations:** Interface, menus, dialogs, and the comprehensive Educational Models Guide are now available in **9 languages** (English, Portuguese, Spanish, French, Russian, Bulgarian, Ukrainian, German, and Italian).
-- **Dynamic Localization:** The system automatically detects the OS language and falls back to English, ensuring a seamless experience worldwide.
-- **Robust Documentation:** Fully updated `README` and `INSTALL` guides across all supported languages, featuring streamlined macOS installation steps (Adoptium `.dmg` installer and Gatekeeper bypass instructions).
+## What's New in Version 1.4
+
+- **Full Internationalization (11 Languages):** Interface, menus, dialogs, models guide, and documentation available in 11 languages, including Japanese and Simplified Chinese.
+- **Architecture-Specific macOS Builds:** Dedicated builds for Intel (`pplaneX-mac-intel.jar`) and Apple Silicon (`pplaneX-mac-arm64.jar`) alongside Linux and Windows releases.
+- **Wayland / KWin Notes & UI Polish:** Improved desktop notes for Wayland / KWin sessions and refined phase portrait / analysis dialogs.
 
 ---
 
-## 📥 Installation & Quick Start
+## Installation & Quick Start
 
 **pplaneX** is distributed as a self-contained executable JAR and requires **Java 21 (LTS) or newer**.
 
 If you do not have Java installed or need step-by-step guidance for your operating system (Windows, macOS, or Linux), see our localized installation guides:
 
-- 📖 **[Installation Guide (English)](INSTALL.md)**
+- **[Installation Guide (English)](INSTALL.md)**
 
 ### Running the Application
 
 Once Java 21+ is installed, run from your terminal:
 
-```bash
-java -jar pplaneX.jar
-```
+    java -jar pplaneX.jar
 
----
+## Linux Desktop and Wayland / KWin Notes
+
+On Linux sessions running **Wayland** (such as KDE Plasma with **KWin**), sub-dialogs or window positioning/focus behavior may differ slightly from X11 due to compositor rules. If you notice window placement or focus quirks under Wayland/KWin, try testing on an X11 session or launching with `-Dglass.platform=gtk` or `GDK_BACKEND=x11` to isolate compositor behavior.
 
 ## Credits and License
 

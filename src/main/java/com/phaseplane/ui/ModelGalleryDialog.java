@@ -246,6 +246,14 @@ Button btnSaveNew = new Button(I18n.get("gallery.mymodels.btn_save"));
                 Alert alert = new Alert(Alert.AlertType.WARNING, I18n.get("gallery.mymodels.alert_incomplete_body"));
                 alert.setHeaderText(I18n.get("gallery.mymodels.alert_incomplete_header"));
                 alert.initOwner(dialogPane.getScene().getWindow());
+                alert.getDialogPane().getStylesheets().add(com.phaseplane.MainApp.createDarkThemeStyle());
+                alert.setOnShown(ev -> {
+                    if (alert.getDialogPane().getScene() != null && alert.getDialogPane().getScene().getWindow() instanceof javafx.stage.Stage st && st.getIcons().isEmpty()) {
+                        try (var is = ModelGalleryDialog.class.getResourceAsStream("/icons/pplaneX_icon.png")) {
+                            if (is != null) st.getIcons().add(new javafx.scene.image.Image(is));
+                        } catch (Exception ignored) {}
+                    }
+                });
                 alert.showAndWait();
                 return;
             }

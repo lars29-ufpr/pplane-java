@@ -1,4 +1,4 @@
-> **Language / Langue:** [English](README.md) | [Português](README_pt_BR.md) | [Español](README_es.md) | **Français** | [Русский](README_ru.md) | [Български](README_bg.md) | [Українська](README_uk.md) | [Deutsch](README_de.md) | [Italiano](README_it.md)
+> **Language / Idioma:** [English](README.md) | [Português](README_pt_BR.md) | [Español](README_es.md) | **Français** | [Русский](README_ru.md) | [Български](README_bg.md) | [Українська](README_uk.md) | [Deutsch](README_de.md) | [Italiano](README_it.md) | [日本語](README_ja.md) | [简体中文](README_zh.md)
 
 ---
 
@@ -13,7 +13,7 @@ Inspiré de l'outil éducatif classique `pplane` créé à l'origine par John C.
 
 ---
 
-## 🎉 Nouveautés de la Version 1.2.0
+## 🎉 Nouveautés de la Version 1.4
 - **Internationalisation Complète (i18n) :** L'architecture de l'application a été entièrement repensée pour prendre en charge plusieurs langues de manière dynamique.
 - **Traductions Natives :** L'interface, les menus, les dialogues et le Guide complet des Modèles Éducatifs sont désormais disponibles en **9 langues** (Anglais, Portugais, Espagnol, Français, Russe, Bulgare, Ukrainien, Allemand et Italien).
 - **Localisation Dynamique :** Le système détecte automatiquement la langue du système d'exploitation avec un repli sur l'anglais, garantissant une expérience transparente dans le monde entier.

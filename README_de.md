@@ -1,4 +1,4 @@
-> **Language / Sprache:** [English](README.md) | [Português](README_pt_BR.md) | [Español](README_es.md) | [Français](README_fr.md) | [Русский](README_ru.md) | [Български](README_bg.md) | [Українська](README_uk.md) | **Deutsch** | [Italiano](README_it.md)
+> **Language / Idioma:** [English](README.md) | [Português](README_pt_BR.md) | [Español](README_es.md) | [Français](README_fr.md) | [Русский](README_ru.md) | [Български](README_bg.md) | [Українська](README_uk.md) | **Deutsch** | [Italiano](README_it.md) | [日本語](README_ja.md) | [简体中文](README_zh.md)
 
 ---
 
@@ -13,7 +13,7 @@ Inspiriert von dem klassischen Lernwerkzeug `pplane`, das ursprünglich von John
 
 ---
 
-## 🎉 Neuigkeiten in Version 1.2.0
+## 🎉 Neuigkeiten in Version 1.4
 - **Vollständige Internationalisierung (i18n):** Die Architektur der Anwendung wurde komplett überarbeitet, um mehrere Sprachen dynamisch zu unterstützen.
 - **Native Übersetzungen:** Schnittstelle, Menüs, Dialogfelder und der umfassende Leitfaden für Bildungsmodelle sind jetzt in **9 Sprachen** verfügbar (Englisch, Portugiesisch, Spanisch, Französisch, Russisch, Bulgarisch, Ukrainisch, Deutsch und Italienisch).
 - **Dynamische Lokalisierung:** Das System erkennt automatisch die Betriebssystemsprache mit einem Fallback auf Englisch und sorgt so weltweit für eine reibungslose Nutzung.

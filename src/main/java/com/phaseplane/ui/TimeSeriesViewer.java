@@ -38,7 +38,7 @@ try {
         // Estilo escuro consistente e elegante com o pplaneX
         String css = """
             .chart { -fx-padding: 5px; }
-            .chart-title { -fx-text-fill: #e6edf3; -fx-font-size: 13px; -fx-font-weight: bold; }
+            .chart-title { -fx-text-fill: #e6edf3; -fx-font-size: 15px; -fx-font-weight: bold; }
             .axis-label { -fx-text-fill: #8b949e; -fx-font-size: 11px; }
             .axis { -fx-tick-label-fill: #8b949e; }
             .chart-plot-background { -fx-background-color: #161b22; }

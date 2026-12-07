@@ -4,16 +4,18 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.web.WebView;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
+import java.io.InputStream;
 
 public class GuideViewerDialog {
 
@@ -23,23 +25,71 @@ public class GuideViewerDialog {
         stage.initModality(Modality.NONE);
         stage.setTitle(I18n.get("guide.window_title"));
 
+        try (InputStream is = GuideViewerDialog.class.getResourceAsStream("/icons/pplaneX_icon.png")) {
+            if (is != null) {
+                Image icon = new Image(is);
+                if (!icon.isError()) stage.getIcons().add(icon);
+            }
+        } catch (Exception ignored) {}
+
         WebView webView = new WebView();
+        final double[] fontScale = {1.0};
+        webView.setFontScale(fontScale[0]);
         VBox.setVgrow(webView, Priority.ALWAYS);
 
         String rawMarkdown = loadGuideContent();
         String htmlContent = buildHtmlWithMathJax(rawMarkdown);
         webView.getEngine().loadContent(htmlContent);
 
+        Label lblScale = new Label("100%");
+        lblScale.setStyle("-fx-text-fill: #94a3b8; -fx-font-weight: bold;");
+
+        Button btnSmaller = new Button("A-");
+        Button btnReset = new Button("A");
+        Button btnLarger = new Button("A+");
+
+        String zoomStyle = "-fx-background-color: #21262d; -fx-text-fill: #e6edf3; -fx-border-color: #30363d; -fx-border-radius: 4; -fx-padding: 3 8; -fx-font-weight: bold; -fx-cursor: hand;";
+        btnSmaller.setStyle(zoomStyle);
+        btnReset.setStyle(zoomStyle);
+        btnLarger.setStyle(zoomStyle);
+
+        Runnable applyScale = () -> {
+            webView.setFontScale(fontScale[0]);
+            lblScale.setText(Math.round(fontScale[0] * 100) + "%");
+        };
+
+        btnSmaller.setOnAction(e -> {
+            fontScale[0] = Math.max(0.7, Math.round((fontScale[0] - 0.1) * 10.0) / 10.0);
+            applyScale.run();
+        });
+        btnReset.setOnAction(e -> {
+            fontScale[0] = 1.0;
+            applyScale.run();
+        });
+        btnLarger.setOnAction(e -> {
+            fontScale[0] = Math.min(2.0, Math.round((fontScale[0] + 0.1) * 10.0) / 10.0);
+            applyScale.run();
+        });
+
+        Region topSpacer = new Region();
+        HBox.setHgrow(topSpacer, Priority.ALWAYS);
+        HBox topBar = new HBox(6, topSpacer, btnSmaller, btnReset, btnLarger, lblScale);
+        topBar.setAlignment(Pos.CENTER_RIGHT);
+        topBar.setPadding(new Insets(6, 10, 6, 10));
+        topBar.setStyle("-fx-background-color: #161b22; -fx-border-color: #30363d; -fx-border-width: 0 0 1 0;");
+
         Button btnClose = new Button(I18n.get("btn.close"));
         btnClose.setStyle("-fx-background-color: #21262d; -fx-text-fill: #c9d1d9; -fx-border-color: #30363d; -fx-padding: 6 18; -fx-cursor: hand;");
         btnClose.setOnAction(e -> stage.close());
 
-        VBox root = new VBox(10, webView, btnClose);
-        root.setAlignment(Pos.CENTER_RIGHT);
-        root.setPadding(new Insets(10));
+        HBox bottomBar = new HBox(btnClose);
+        bottomBar.setAlignment(Pos.CENTER_RIGHT);
+
+        VBox root = new VBox(8, topBar, webView, bottomBar);
+        root.setPadding(new Insets(8));
         root.setStyle("-fx-background-color: #0d1117;");
 
-        Scene scene = new Scene(root, 820, 640);
+        Scene scene = new Scene(root, 860, 660);
         stage.setScene(scene);
         stage.show();
     }
@@ -89,29 +139,25 @@ public class GuideViewerDialog {
 
     private static String loadGuideContent() {
         String lang = I18n.getLocale().getLanguage();
-        // Para português, mantém o nome legado. Para outros, usa o sufixo do idioma.
         String fileName = lang.equals("pt") ? "GUIA_MODELOS.md" : "GUIA_MODELOS_" + lang + ".md";
-        
-        // 1ª Tentativa: Carregar o guia no idioma atual do sistema (ex: _de, _it, ou .md para pt)
+
         try (var is = GuideViewerDialog.class.getResourceAsStream("/docs/" + fileName)) {
             if (is != null) return new String(is.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
         } catch (Exception ignored) {}
-        
-        // 2ª Tentativa (Fallback Segura): Se falhar, tenta carregar o guia universal em inglês (_en)
+
         try (var is = GuideViewerDialog.class.getResourceAsStream("/docs/GUIA_MODELOS_en.md")) {
             if (is != null) return new String(is.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
         } catch (Exception ignored) {}
-        
-        // 3ª Tentativa: Verificação de arquivos externos (caso o usuário esteja rodando fora do .jar)
+
         java.io.File file = new java.io.File(fileName);
         if (!file.exists()) file = new java.io.File("GUIA_MODELOS_en.md");
         if (!file.exists()) file = new java.io.File("GUIA_MODELOS.md");
-        
+
         if (file.exists()) {
-            try { return java.nio.file.Files.readString(file.toPath()); }  
+            try { return java.nio.file.Files.readString(file.toPath()); }
             catch (java.io.IOException e) { return I18n.get("guide.read_error") + e.getMessage(); }
         }
-        
+
         return I18n.get("guide.not_found");
     }
 }

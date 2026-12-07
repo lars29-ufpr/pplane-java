@@ -344,7 +344,7 @@ drawEquilibria(gc);
 
     private void drawGridAndAxes(GraphicsContext gc, double w, double h) {
         gc.setLineWidth(1.0);
-        gc.setFont(Font.font("Menlo, Consolas, sans-serif", 10));
+        gc.setFont(Font.font("Menlo, Consolas, sans-serif", 12));
 
         // Subdivisão da grade (10 divisões em cada eixo)
         int div = 10;
@@ -548,7 +548,7 @@ private void drawSeparatrices(GraphicsContext gc) {
             gc.strokeOval(sx - 5, sy - 5, 10, 10);
 // Rótulo descritivo em Português
             gc.setFill(Color.WHITE);
-            gc.setFont(Font.font("sans-serif", 11));
+            gc.setFont(Font.font("sans-serif", 13));
             String desc = eq.classificacaoFormatada();
             gc.fillText(desc, sx + 9, sy - 8);
         }

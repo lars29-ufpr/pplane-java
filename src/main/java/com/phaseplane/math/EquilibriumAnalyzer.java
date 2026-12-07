@@ -142,6 +142,13 @@ public final class EquilibriumAnalyzer {
         return new EquilibriumPoint(x, y, J, realEig, imagEig, eigenvectors, type, stability);
     }
 
+    private static double residualNorm(double a, double b, double c, double d,
+                                       double lambda, double v1, double v2) {
+        double r1 = (a - lambda) * v1 + b * v2;
+        double r2 = c * v1 + (d - lambda) * v2;
+        return Math.hypot(r1, r2);
+    }
+
     private static void computeRealEigenvector(double a, double b, double c, double d,
                                               double lambda, double[][] outEig, int col) {
         double v1, v2;
@@ -152,8 +159,38 @@ public final class EquilibriumAnalyzer {
             v1 = d - lambda;
             v2 = -c;
         } else {
-            v1 = (col == 0) ? 1.0 : 0.0;
-            v2 = (col == 0) ? 0.0 : 1.0;
+            double resE1 = residualNorm(a, b, c, d, lambda, 1.0, 0.0);
+            double resE2 = residualNorm(a, b, c, d, lambda, 0.0, 1.0);
+            if (resE1 <= resE2) {
+                v1 = 1.0;
+                v2 = 0.0;
+            } else {
+                v1 = 0.0;
+                v2 = 1.0;
+            }
+        }
+
+        // Garante que a coluna escolhida tenha resíduo mínimo; caso contrário, testa candidatos
+        double currentRes = residualNorm(a, b, c, d, lambda, v1, v2);
+        double[][] candidates = {
+                {v1, v2},
+                {1.0, 0.0},
+                {0.0, 1.0},
+                {-b, a - lambda},
+                {d - lambda, -c}
+        };
+        for (double[] cand : candidates) {
+            double cNorm = Math.hypot(cand[0], cand[1]);
+            if (cNorm > 1e-14) {
+                double n1 = cand[0] / cNorm;
+                double n2 = cand[1] / cNorm;
+                double r = residualNorm(a, b, c, d, lambda, n1, n2);
+                if (r < currentRes) {
+                    currentRes = r;
+                    v1 = n1;
+                    v2 = n2;
+                }
+            }
         }
 
         // Normalização Euclidiana
